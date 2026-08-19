@@ -1,0 +1,169 @@
+<mxfile host="app.diagrams.net" agent="claude-code" version="24.0.0">
+  <diagram name="Arquitectura" id="architecture-clinica-dental-sonrisa">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1050" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ===== TITLE ===== -->
+        <mxCell id="title" value="Arquitectura — ClinicaDentalSonrisa.TelegramBot" style="text;html=1;fontSize=26;fontStyle=1;fontFamily=Helvetica;align=center;verticalAlign=middle;fontColor=#1A1A1A;" vertex="1" parent="1">
+          <mxGeometry x="260" y="0" width="620" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value=".NET 10 Console App · Bot conversacional con voz (Telegram + Gemini + Azure Speech)" style="text;html=1;fontSize=14;fontFamily=Helvetica;align=center;verticalAlign=middle;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="260" y="36" width="620" height="24" as="geometry" />
+        </mxCell>
+
+        <!-- ===== ZONE BACKGROUNDS (drawn early = back layer) ===== -->
+        <mxCell id="zone_telegram" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EBF3FF;strokeColor=#6C8EBF;strokeWidth=1;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="10" y="155" width="250" height="480" as="geometry" />
+        </mxCell>
+        <mxCell id="zone_telegram_lbl" value="TELEGRAM" style="text;html=1;fontSize=15;fontStyle=1;fontFamily=Helvetica;align=left;verticalAlign=top;fontColor=#2E5B9A;" vertex="1" parent="1">
+          <mxGeometry x="25" y="163" width="220" height="20" as="geometry" />
+        </mxCell>
+
+        <mxCell id="zone_proceso" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F0FA;strokeColor=#9673A6;strokeWidth=1;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="270" y="155" width="480" height="480" as="geometry" />
+        </mxCell>
+        <mxCell id="zone_proceso_lbl" value="PROCESO .NET 10 (Console App)" style="text;html=1;fontSize=15;fontStyle=1;fontFamily=Helvetica;align=left;verticalAlign=top;fontColor=#6B3F80;" vertex="1" parent="1">
+          <mxGeometry x="285" y="163" width="450" height="20" as="geometry" />
+        </mxCell>
+
+        <mxCell id="zone_cloud" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFFAF0;strokeColor=#82B366;strokeWidth=1;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="770" y="155" width="250" height="480" as="geometry" />
+        </mxCell>
+        <mxCell id="zone_cloud_lbl" value="SERVICIOS CLOUD EXTERNOS" style="text;html=1;fontSize=15;fontStyle=1;fontFamily=Helvetica;align=left;verticalAlign=top;fontColor=#3A7A2E;" vertex="1" parent="1">
+          <mxGeometry x="785" y="163" width="230" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- ===== CONFIG / COMPOSITION ARROWS (dashed, back layer) ===== -->
+        <mxCell id="ec1" value="" style="endArrow=open;endFill=0;html=1;strokeColor=#808080;strokeWidth=1.5;dashed=1;edgeStyle=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cfg_secrets" target="program_cs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ec2" value="" style="endArrow=open;endFill=0;html=1;strokeColor=#808080;strokeWidth=1.5;dashed=1;edgeStyle=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cfg_business" target="program_cs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ec3" value="crea e inyecta" style="endArrow=open;endFill=0;html=1;strokeColor=#808080;strokeWidth=1.5;dashed=1;fontSize=12;fontColor=#808080;labelBackgroundColor=#F5F0FA;edgeStyle=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="program_cs" target="bot_handler">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ===== RUNTIME FLOW ARROWS 1-12 (solid, numbered, back layer, in execution order) ===== -->
+        <mxCell id="e1" value="1. mensaje de texto" style="endArrow=block;endFill=1;html=1;strokeColor=#1A1A1A;strokeWidth=2;fontSize=13;fontColor=#1A1A1A;labelBackgroundColor=#FFFFFF;edgeStyle=none;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=0.15;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor" target="telegram_api">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="2. Update (long polling)" style="endArrow=block;endFill=1;html=1;strokeColor=#1A1A1A;strokeWidth=2;fontSize=13;fontColor=#1A1A1A;labelBackgroundColor=#FFFFFF;edgeStyle=none;exitX=1;exitY=0.2;exitDx=0;exitDy=0;entryX=0;entryY=0.2;entryDx=0;entryDy=0;" edge="1" parent="1" source="telegram_api" target="bot_handler">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="3. RunAsync(texto)" style="endArrow=block;endFill=1;html=1;strokeColor=#1A1A1A;strokeWidth=2;fontSize=13;fontColor=#1A1A1A;labelBackgroundColor=#FFFFFF;edgeStyle=none;exitX=0.15;exitY=1;exitDx=0;exitDy=0;entryX=0.3;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="bot_handler" target="ai_agent">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="4. chat completion" style="endArrow=block;endFill=1;html=1;strokeColor=#1A1A1A;strokeWidth=2;fontSize=13;fontColor=#1A1A1A;labelBackgroundColor=#FFFFFF;edgeStyle=none;rounded=0;exitX=0.7;exitY=1;exitDx=0;exitDy=0;entryX=0.15;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="ai_agent" target="gemini">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="436.5" y="463" />
+              <mxPoint x="828.5" y="463" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" value="5. respuesta (texto)" style="endArrow=block;endFill=1;html=1;strokeColor=#1A1A1A;strokeWidth=2;fontSize=13;fontColor=#1A1A1A;labelBackgroundColor=#FFFFFF;edgeStyle=none;rounded=0;exitX=0.35;exitY=1;exitDx=0;exitDy=0;entryX=0.55;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="gemini" target="ai_agent">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="866.5" y="480" />
+              <mxPoint x="407.25" y="480" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" value="6. texto de respuesta" style="endArrow=block;endFill=1;html=1;strokeColor=#1A1A1A;strokeWidth=2;fontSize=13;fontColor=#1A1A1A;labelBackgroundColor=#FFFFFF;edgeStyle=none;exitX=0.7;exitY=0;exitDx=0;exitDy=0;entryX=0.33;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="ai_agent" target="bot_handler">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="7. GenerateAudioAsync" style="endArrow=block;endFill=1;html=1;strokeColor=#1A1A1A;strokeWidth=2;fontSize=13;fontColor=#1A1A1A;labelBackgroundColor=#FFFFFF;edgeStyle=none;exitX=0.65;exitY=1;exitDx=0;exitDy=0;entryX=0.3;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="bot_handler" target="voice_service">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="8. síntesis TTS" style="endArrow=block;endFill=1;html=1;strokeColor=#1A1A1A;strokeWidth=2;fontSize=13;fontColor=#1A1A1A;labelBackgroundColor=#FFFFFF;edgeStyle=none;exitX=1;exitY=0.9;exitDx=0;exitDy=0;entryX=0;entryY=0.2;entryDx=0;entryDy=0;" edge="1" parent="1" source="voice_service" target="azure">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="9. audio (ogg/opus)" style="endArrow=block;endFill=1;html=1;strokeColor=#1A1A1A;strokeWidth=2;fontSize=13;fontColor=#1A1A1A;labelBackgroundColor=#FFFFFF;edgeStyle=none;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.6;entryDx=0;entryDy=0;" edge="1" parent="1" source="azure" target="voice_service">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="10. audio bytes" style="endArrow=block;endFill=1;html=1;strokeColor=#1A1A1A;strokeWidth=2;fontSize=13;fontColor=#1A1A1A;labelBackgroundColor=#FFFFFF;edgeStyle=none;exitX=0.7;exitY=0;exitDx=0;exitDy=0;entryX=0.838;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="voice_service" target="bot_handler">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" value="11. SendVoice (.ogg)" style="endArrow=block;endFill=1;html=1;strokeColor=#1A1A1A;strokeWidth=2;fontSize=13;fontColor=#1A1A1A;labelBackgroundColor=#FFFFFF;edgeStyle=none;exitX=0;exitY=0.8;exitDx=0;exitDy=0;entryX=1;entryY=0.7;entryDx=0;entryDy=0;" edge="1" parent="1" source="bot_handler" target="telegram_api">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" value="12. nota de voz" style="endArrow=block;endFill=1;html=1;strokeColor=#1A1A1A;strokeWidth=2;fontSize=13;fontColor=#1A1A1A;labelBackgroundColor=#FFFFFF;edgeStyle=none;exitX=0.35;exitY=0;exitDx=0;exitDy=0;entryX=0.7;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="telegram_api" target="actor">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ===== FOREGROUND BOXES ===== -->
+        <mxCell id="cfg_secrets" value="User Secrets&lt;br&gt;(tokens &amp; API keys)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=16;fontFamily=Helvetica;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=2;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="310" y="75" width="190" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="cfg_business" value="business-info.md&lt;br&gt;(datos del negocio)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=16;fontFamily=Helvetica;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=2;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="520" y="75" width="190" height="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="actor" value="Usuario / Paciente" style="shape=umlActor;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;fontSize=15;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="105" y="190" width="50" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="telegram_api" value="Telegram Bot API&lt;br&gt;(Long Polling)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=16;fontFamily=Helvetica;fillColor=#FFE6CC;strokeColor=#D79B00;strokeWidth=2;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="50" y="365" width="180" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="program_cs" value="Program.cs — Composition Root" style="rounded=1;whiteSpace=wrap;html=1;fontSize=18;fontFamily=Helvetica;fillColor=#E1D5E7;strokeColor=#9673A6;strokeWidth=2;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="300" y="195" width="420" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="bot_handler" value="BotHandler&lt;br&gt;Telegram/BotHandler.cs" style="rounded=1;whiteSpace=wrap;html=1;fontSize=18;fontFamily=Helvetica;fillColor=#E1D5E7;strokeColor=#9673A6;strokeWidth=2;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="300" y="280" width="420" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="ai_agent" value="AIAgent (ChatClientAgent)&lt;br&gt;Microsoft.Agents.AI" style="rounded=1;whiteSpace=wrap;html=1;fontSize=16;fontFamily=Helvetica;fillColor=#E1D5E7;strokeColor=#9673A6;strokeWidth=2;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="300" y="365" width="195" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="voice_service" value="VoiceService&lt;br&gt;Voice/VoiceService.cs" style="rounded=1;whiteSpace=wrap;html=1;fontSize=16;fontFamily=Helvetica;fillColor=#C9F7F5;strokeColor=#1B9AAA;strokeWidth=2;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="515" y="365" width="195" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="gemini" value="Google Gemini&lt;br&gt;(Google.GenAI API)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=16;fontFamily=Helvetica;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=2;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="800" y="365" width="190" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="azure" value="Azure Speech&lt;br&gt;(Text-to-Speech)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=16;fontFamily=Helvetica;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=2;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="800" y="485" width="190" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- ===== LEGEND ===== -->
+        <mxCell id="legend_box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#999999;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="270" y="655" width="480" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_title" value="Leyenda" style="text;html=1;fontSize=16;fontStyle=1;fontFamily=Helvetica;align=left;verticalAlign=middle;fontColor=#1A1A1A;" vertex="1" parent="1">
+          <mxGeometry x="285" y="663" width="120" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_arrow1" value="" style="endArrow=block;endFill=1;html=1;strokeColor=#1A1A1A;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="285" y="700" as="sourcePoint" />
+            <mxPoint x="345" y="700" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend_text1" value="Flujo de mensaje en tiempo real — numerado en orden de ejecución del código (pasos 1-12)" style="text;html=1;fontSize=13;fontFamily=Helvetica;align=left;verticalAlign=middle;fontColor=#1A1A1A;" vertex="1" parent="1">
+          <mxGeometry x="355" y="690" width="385" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_arrow2" value="" style="endArrow=open;endFill=0;html=1;strokeColor=#808080;strokeWidth=1.5;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="285" y="732" as="sourcePoint" />
+            <mxPoint x="345" y="732" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend_text2" value="Configuración / inyección de dependencias al iniciar (composition root)" style="text;html=1;fontSize=13;fontFamily=Helvetica;align=left;verticalAlign=middle;fontColor=#1A1A1A;" vertex="1" parent="1">
+          <mxGeometry x="355" y="722" width="385" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- ===== METADATA ===== -->
+        <mxCell id="metadata_box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#999999;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="770" y="655" width="250" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="metadata_text" value="&lt;b&gt;Diagrama de arquitectura&lt;/b&gt;&lt;br&gt;Bot conversacional con voz (Telegram + Gemini + Azure Speech)&lt;br&gt;Última actualización: 2026-08-17&lt;br&gt;Autor: Generado con Claude Code (skill draw-io)&lt;br&gt;Versión: 1.0" style="text;html=1;fontSize=12;fontFamily=Helvetica;align=left;verticalAlign=top;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="782" y="665" width="226" height="90" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
